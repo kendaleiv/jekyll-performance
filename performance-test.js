@@ -1,24 +1,33 @@
 var shell = require('shelljs');
 var isSilent = shell.config.silent;
+var template = shell.cat('post-to-duplicate.md').toString();
+var body = template.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '').trim();
+var postCounts = [1, 10, 100, 1000, 5000, 10000];
+var contentLengths = [
+  { name: 'short', repetitions: 25 },
+  { name: 'medium', repetitions: 125 },
+  { name: 'long', repetitions: 1250 }
+];
 
 cleanup();
 
-run(1);
-run(10);
-run(100);
-run(1000);
-run(5000);
-run(10000);
+contentLengths.forEach(function (contentLength) {
+  var content = template + ('\n\n' + body).repeat(contentLength.repetitions - 1);
 
-function run(numberOfPosts) {
+  postCounts.forEach(function (numberOfPosts) {
+    run(numberOfPosts, contentLength.name, content);
+  });
+});
+
+function run(numberOfPosts, contentLength, content) {
   console.log();
   console.log('--------------------------------------------------');
-  console.log('Performance test: ' + numberOfPosts + ' posts');
+  console.log('Performance test: ' + numberOfPosts + ' posts (' + contentLength + ' content)');
   console.log('--------------------------------------------------');
 
   for (var i = 0; i < numberOfPosts; i++) {
     shell
-      .cat('post-to-duplicate.md')
+      .ShellString(content)
       .to('_posts/2016-01-01-post-' + (i + 1) + '.md');
   }
 
@@ -26,7 +35,7 @@ function run(numberOfPosts) {
   cleanup();
 
   if (result.code !== 0) {
-    console.error('Jekyll build failed for ' + numberOfPosts + ' posts.');
+    console.error('Jekyll build failed for ' + numberOfPosts + ' posts (' + contentLength + ' content).');
     process.exit(result.code);
   }
 }
