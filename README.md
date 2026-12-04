@@ -7,7 +7,7 @@
 
 ## Quickstart
 
-- Install [Ruby 2.x](https://www.ruby-lang.org) *(if not already installed)*
+- Install [Ruby 3.3 or later](https://www.ruby-lang.org) *(if not already installed)*
 - Install [Node.js](https://nodejs.org/en/) *(if not already installed)*
 - `cd jekyll-performance`
 - `gem install bundler`
