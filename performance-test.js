@@ -22,8 +22,13 @@ function run(numberOfPosts) {
       .to('_posts/2016-01-01-post-' + (i + 1) + '.md');
   }
 
-  shell.exec('bundle exec jekyll build');
+  var result = shell.exec('bundle exec jekyll build');
   cleanup();
+
+  if (result.code !== 0) {
+    console.error('Jekyll build failed for ' + numberOfPosts + ' posts.');
+    process.exit(result.code);
+  }
 }
 
 function cleanup() {
