@@ -11,6 +11,10 @@ ruby ">= 3.3.0"
 # Happy Jekylling!
 gem "jekyll", "~> 3.9"
 
+# Jekyll's dependencies require these former default gems on Ruby 3.4+.
+gem "base64", "~> 0.3"
+gem "bigdecimal", "~> 3.1"
+
 # kramdown 2.x (pulled in by Jekyll 3.8+) moved GitHub Flavored Markdown
 # support into a separate gem, which Jekyll needs for its default config.
 gem "kramdown-parser-gfm", "~> 1.1"
